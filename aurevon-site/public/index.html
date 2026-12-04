@@ -1959,6 +1959,7 @@ footer{background:linear-gradient(180deg,transparent,rgba(201,164,92,.04))}
   .preview-stats em,.preview-progress-head{font-size:10px!important}
   .aurevon-release-tag,.aurevon-release-state{font-size:10.5px!important}
   .brand small,.word small,.brand span{font-size:8.5px!important;letter-spacing:.14em!important}
+  .hero-scroll-cue,.nav-cta,.aurevon-inline-button{display:inline-flex;align-items:center;min-height:44px!important}
 }
 </style>
 <style id="atheer-bold">
@@ -1979,6 +1980,88 @@ header{background:rgba(6,6,6,.74)!important;-webkit-backdrop-filter:blur(18px);b
 .capability,.principle,.step{padding:clamp(28px,3vw,40px)!important}
 footer .brand img,footer .mark{width:56px;height:56px}
 @media(max-width:760px){.hero-copy h1,h1.shine{font-size:clamp(46px,13vw,68px)!important}.section-head h2{font-size:clamp(38px,11vw,56px)!important}.hero{min-height:auto}.orbit{transform:scale(1)}.aurevon-product-card{min-height:0}}
+</style>
+<style id="atheer-screens-css">
+/* Screen mode: one section visible at a time, with a short fade when it changes. */
+.app-mode [data-screen]:not(.is-active){display:none!important}
+.app-mode [data-screen].is-active{animation:atheerScreenIn .55s cubic-bezier(.2,.7,.2,1) both}
+.app-mode .is-current-screen{color:var(--gold-hi)!important}
+@keyframes atheerScreenIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.app-mode [data-screen].is-active{animation:none}}
+/* Screen chrome: side rail (desktop), counter, progress line. */
+.app-mode .screen-progress{position:fixed;inset-inline:0;bottom:0;height:2px;background:#ffffff12;z-index:80;pointer-events:none}
+.app-mode .screen-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a45c,#e8cd8a);box-shadow:0 0 14px #e8cd8a66;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.app-mode .screen-counter{position:fixed;left:18px;bottom:16px;z-index:80;display:flex;align-items:baseline;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#080808d9;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:600 12px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--muted,#bdb6a6);direction:ltr}
+.app-mode .screen-counter b{color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.app-mode .screen-counter em{font-style:normal;color:var(--text,#f3efe6);direction:rtl;padding-inline-start:8px;border-inline-start:1px solid var(--line)}
+.app-mode .screen-rail{position:fixed;inset-inline-start:14px;top:50%;transform:translateY(-50%);z-index:80;display:none;flex-direction:column;gap:12px}
+@media(min-width:981px){.app-mode .screen-rail{display:flex}}
+.app-mode .screen-rail button{position:relative;width:22px;height:22px;min-width:0;min-height:0;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;border-radius:50%}
+.app-mode .screen-rail button::after{content:none!important;display:none!important}
+.app-mode .screen-rail button::before{content:"";position:absolute;top:50%;left:50%;width:6px;height:6px;border-radius:50%;background:#ffffff47;transform:translate(-50%,-50%);transition:all .35s cubic-bezier(.2,.7,.2,1)}
+.app-mode .screen-rail button:hover::before,.app-mode .screen-rail button:focus-visible::before{background:#e8cd8a}
+.app-mode .screen-rail button[aria-current="true"]::before{width:10px;height:10px;background:linear-gradient(135deg,#f1d98a,#c9a45c);box-shadow:0 0 14px #e8cd8a80}
+.app-mode .screen-rail button span{position:absolute;inset-inline-start:32px;top:50%;transform:translate(-6px,-50%);white-space:nowrap;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#080808f0;color:var(--gold-hi);font:600 12px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.app-mode .screen-rail button:hover span,.app-mode .screen-rail button:focus-visible span{opacity:1;transform:translate(0,-50%)}
+.app-mode [data-screen] h1[tabindex="-1"]:focus,.app-mode [data-screen] h2[tabindex="-1"]:focus{outline:none}
+@media(max-width:980px){.app-mode .screen-counter{display:none}.app-mode .screen-progress{bottom:auto;top:0}}
+</style>
+<style id="atheer-editorial">
+/* Editorial direction: warm ivory paper, ink text, gold used as accent only. Scoped to screen mode. */
+html.app-mode{--ed-paper:#f6f1e6;--ed-card:#fffdf7;--ed-ink:#17130e;--ed-body:#4f473a;--ed-line:#dccfb0;--ed-gold:#8a6a2a}
+html.app-mode body{background:var(--ed-paper)!important;color:var(--ed-ink)!important}
+html.app-mode header{background:rgba(246,241,230,.92)!important;border-bottom:1px solid var(--ed-line)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.app-mode header .brand,html.app-mode header .brand *,html.app-mode header a,html.app-mode header button{color:var(--ed-ink)!important}
+html.app-mode header .btn.primary,html.app-mode header .nav-cta{color:#17130e!important}
+html.app-mode .hero::before,html.app-mode .hero::after{opacity:.18!important}
+html.app-mode h1,html.app-mode h2,html.app-mode h3{color:var(--ed-ink)!important}
+html.app-mode h1 .shine,html.app-mode h1.shine{background:linear-gradient(110deg,#7a5a1f,#c9a45c 45%,#7a5a1f)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+html.app-mode p,html.app-mode li{color:var(--ed-body)}
+html.app-mode .kicker,html.app-mode .section-head .kicker{color:var(--ed-gold)!important}
+html.app-mode .section-head::before{background:linear-gradient(90deg,var(--ed-gold),transparent)!important}
+html.app-mode .panel,html.app-mode .capability,html.app-mode .principle,html.app-mode .step,html.app-mode .aurevon-product-card,html.app-mode .product-main,html.app-mode .final-cta,html.app-mode .inquiry-shell{background:var(--ed-card)!important;border-color:var(--ed-line)!important;box-shadow:0 22px 60px -38px rgba(70,50,15,.35)!important;color:var(--ed-ink)!important}
+html.app-mode .panel p,html.app-mode .capability p,html.app-mode .step p,html.app-mode .aurevon-product-card p,html.app-mode .product-main p{color:var(--ed-body)!important}
+html.app-mode footer{background:#efe6d2!important;color:var(--ed-body)!important;border-top:1px solid var(--ed-line)!important}
+html.app-mode footer a,html.app-mode footer h3,html.app-mode footer strong{color:var(--ed-ink)!important}
+html.app-mode .screen-rail button::before{background:#17130e38}
+html.app-mode .screen-rail button:hover::before,html.app-mode .screen-rail button:focus-visible::before{background:var(--ed-gold)}
+html.app-mode .screen-rail button[aria-current="true"]::before{background:linear-gradient(135deg,#c9a45c,#8a6a2a)}
+html.app-mode .screen-rail button span{background:var(--ed-card);color:var(--ed-ink);border-color:var(--ed-line)}
+html.app-mode .screen-counter{background:rgba(255,253,247,.92);color:var(--ed-body);border-color:var(--ed-line)}
+html.app-mode .screen-counter b{color:var(--ed-gold)}
+html.app-mode .screen-counter em{color:var(--ed-ink);border-color:var(--ed-line)}
+html.app-mode .screen-progress{background:#17130e14}
+html.app-mode .screen-progress span{background:linear-gradient(90deg,#8a6a2a,#c9a45c)}
+html.app-mode .lang,html.app-mode .menu-toggle{background:var(--ed-card)!important;color:var(--ed-ink)!important;border-color:var(--ed-line)!important;box-shadow:0 1px 0 #17130e14!important}
+html.app-mode .hero{background:var(--ed-paper)!important}
+html.app-mode .hero h1,html.app-mode .hero .hero-copy h1{color:var(--ed-ink)!important}
+html.app-mode .hero .hero-copy p,html.app-mode .hero .hero-copy .lead{color:var(--ed-body)!important;opacity:1!important}
+html.app-mode .product-side{background:#0d0b08!important;color:#f3efe6!important;border-color:#2a2418!important}
+html.app-mode .product-side h1,html.app-mode .product-side h2,html.app-mode .product-side h3,html.app-mode .product-side strong{color:#f3efe6!important}
+html.app-mode .product-side p,html.app-mode .product-side span{color:#c9bfa9}
+html.app-mode .product-side .kicker{color:#e8cd8a!important}
+@media(max-width:760px){html.app-mode .hero-grid{display:flex!important;flex-direction:column!important}html.app-mode .hero-grid>.hero-copy{order:-1}}
+html.app-mode details{background:var(--ed-card)!important;border-color:var(--ed-line)!important;box-shadow:0 14px 40px -30px rgba(70,50,15,.3)!important}
+html.app-mode details[open]{border-color:#c9a45c!important}
+html.app-mode details summary{color:var(--ed-ink)!important}
+html.app-mode details p{color:var(--ed-body)!important}
+html.app-mode .aurevon-metric-card{background:var(--ed-card)!important;border-color:var(--ed-line)!important;color:var(--ed-ink)!important;box-shadow:0 18px 44px -34px rgba(70,50,15,.3)}
+html.app-mode .aurevon-metric-card strong{color:var(--ed-ink)!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--ed-ink)!important}
+html.app-mode .aurevon-metric-label,html.app-mode .aurevon-metric-card small,html.app-mode .aurevon-metric-foot{color:var(--ed-body)!important}
+html.app-mode #aurevon-metric-refresh{color:var(--ed-ink)!important;background:var(--ed-card)!important;border-color:var(--ed-line)!important}
+html.app-mode input,html.app-mode select,html.app-mode textarea{background:var(--ed-card)!important;color:var(--ed-ink)!important;border-color:var(--ed-line)!important}
+html.app-mode input::placeholder,html.app-mode textarea::placeholder{color:#8c8170!important}
+html.app-mode select option{background:var(--ed-card);color:var(--ed-ink)}
+html.app-mode .final-cta h2,html.app-mode .final-cta strong{color:var(--ed-ink)!important}
+html.app-mode .final-cta p{color:var(--ed-body)!important}
+html.app-mode .phone-showcase strong,html.app-mode .phone-showcase span,html.app-mode .phone-showcase a,html.app-mode .phone-showcase p{color:var(--ed-ink)!important;-webkit-text-fill-color:var(--ed-ink)!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;text-shadow:none!important}
+html.app-mode .phone-showcase .kicker,html.app-mode .phone-showcase a[href*="wa.me"]{color:var(--ed-gold)!important;-webkit-text-fill-color:var(--ed-gold)!important}
+html.app-mode .aurevon-closing-cta .btn.primary,html.app-mode .final-cta .btn.primary,html.app-mode .btn.primary{color:#17130e!important;-webkit-text-fill-color:#17130e!important}
+html.app-mode .btn.secondary,html.app-mode .btn:not(.primary){color:var(--ed-ink)!important;border-color:var(--ed-line)!important;background:var(--ed-card)!important}
+html.app-mode .phone-copy{color:var(--ed-ink)!important;background:var(--ed-card)!important;border:1px solid var(--ed-line)!important;box-shadow:none!important}
+html.app-mode .phone-watermark{color:#c9a45c!important;-webkit-text-fill-color:#c9a45c!important;background:none!important;opacity:.14!important;filter:none!important}
+html.app-mode .phone-showcase .btn{white-space:nowrap}
+@media(max-width:760px){html.app-mode .phone-showcase .btn,html.app-mode .phone-copy{white-space:nowrap;min-height:44px;padding-inline:14px;flex:1 1 auto}html.app-mode .phone-watermark{font-size:120px!important}}
 </style>
 </head>
 <body>
@@ -2488,5 +2571,6 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
 })();
 </script>
 <script src="/atheer-motion.js" defer></script>
+<script src="/atheer-screens.js" defer></script>
 </body>
 </html>
